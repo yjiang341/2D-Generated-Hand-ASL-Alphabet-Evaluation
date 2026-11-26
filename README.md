@@ -1,4 +1,4 @@
-# hand_test: static hand image generation and A-Z evaluation
+# static hand image generation and A-Z evaluation
 
 This project takes static 200 x 200 hand photos, detects hand landmarks with MediaPipe, and generates 256 x 256 hand images with FoundHand. MobileSAM prepares a white-background condition for one fixed reference per letter. Generated RGB images are saved directly; the original truth photos are not masked. A separate ResNet18 A-Z classifier measures how well generated images keep their letter. `scripts/main.py` is the entry point and `scripts/config.py` holds all paths and settings.
 

@@ -2,7 +2,7 @@
 
 Date: 2026-11-21. This experiment reran the **same 402 frozen-test original JPG identities** whose previous FoundHand outputs were misclassified. The original images, per-letter reference assets, FoundHand checkpoint, 25 sampling steps, CFG, diffusion seed, and frozen ResNet18 checkpoint stayed fixed. Only the pixels or confidence thresholds supplied to MediaPipe IMAGE detection changed. The original JPGs were not replaced by enhanced images in the classifier truth set.
 
-The [plain-English nine-slide PDF](../../output/pdf/mediapipe_variants_402_student_report.pdf) presents the three results and twelve examples. Each example shows original truth, truth with the new keypoints, the old generated image, and the new generated image.
+The [plain-English nine-slide PDF](../../output/pdf/mediapipe_variants_report.pdf) presents the three results and twelve examples. Each example shows original truth, truth with the new keypoints, the old generated image, and the new generated image.
 
 MediaPipe IMAGE mode has no diffusion-style seed. Its configured detector and hand-presence thresholds default to 0.50. The earlier repeat with unchanged MediaPipe settings produced 402/402 identical keypoints and generated images, with 0 recovered classifications. Here each alternative was specified in advance and evaluated separately; the classifier result was not used to pick a different detector per image.
 

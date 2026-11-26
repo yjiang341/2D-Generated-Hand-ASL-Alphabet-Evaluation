@@ -46,8 +46,7 @@ desktop.ini
 *.rar
 *.7z
 
-# ---------------------------------------------------------------- outputs: keep only the compact PDFs
+# ---------------------------------------------------------------- outputs: keep only output/pdf/
+# Re-include the folder first; Git cannot re-include files inside an ignored folder.
 /output/*
 !/output/pdf/
-/output/pdf/*
-!/output/pdf/*_student_report.pdf

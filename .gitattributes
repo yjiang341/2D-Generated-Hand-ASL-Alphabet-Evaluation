@@ -1,0 +1,10 @@
+# Never convert line endings in binary outputs or model files.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.npy binary
+*.pt binary
+*.pth binary
+*.ckpt binary
+*.task binary

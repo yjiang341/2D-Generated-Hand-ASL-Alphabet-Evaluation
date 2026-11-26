@@ -1,0 +1,53 @@
+# ---------------------------------------------------------------- Python / environments
+/.venv/
+/venv/
+/env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# ---------------------------------------------------------------- caches, logs, temporary files
+/.cache/
+/tmp/
+*.log
+*.lock
+*.download
+*.tmp
+*.tmp.*
+
+# ---------------------------------------------------------------- editors / OS / local tools
+/.vscode/
+/.idea/
+/.claude/settings.local.json
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------- secrets
+.env
+.env.*
+
+# ---------------------------------------------------------------- data, checkpoints, third-party source (local assets)
+# MobileSAM source, model weights and the dataset must be obtained separately.
+/dataset/
+/weights/
+/third_party/
+/backups/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.task
+*.zip
+*.rar
+*.7z
+
+# ---------------------------------------------------------------- outputs: keep only the compact PDFs
+/output/*
+!/output/pdf/
+/output/pdf/*
+!/output/pdf/*_student_report.pdf

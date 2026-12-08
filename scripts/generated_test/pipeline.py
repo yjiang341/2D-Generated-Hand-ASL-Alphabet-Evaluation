@@ -95,9 +95,20 @@ def run_generated_test_mode(argv, cfg):
     parser.add_argument("--retry-failed", action="store_true", help="Explicitly retry failed identities, preserving failure history; no substitution.")
     parser.add_argument("--reference-policy", choices=REFERENCE_POLICIES,
                         help="New run: config default; resume: keep the saved policy. A policy change requires a new run.")
+    parser.add_argument("--fixed-references", type=Path,
+                        help="New fixed_test run: JSON {letter: test sample_id} replacing GENERATED_TEST_FIXED_REFERENCES.")
+    parser.add_argument("--new-run-dir", type=Path,
+                        help="New run: create it at this exact (not yet existing) directory instead of a timestamped one.")
     args = parser.parse_args(argv)
     if args.limit_per_class is not None and args.limit_per_class < 1:
         parser.error("limit-per-class must be positive.")
+    if args.generation_run and (args.fixed_references or args.new_run_dir):
+        parser.error("--fixed-references and --new-run-dir apply only to a new run; a resumed run keeps its saved references.")
+    fixed_references = cfg.GENERATED_TEST_FIXED_REFERENCES
+    if args.fixed_references:
+        if (args.reference_policy or cfg.GENERATED_TEST_REFERENCE_POLICY) != "fixed_test":
+            parser.error("--fixed-references requires the fixed_test reference policy.")
+        fixed_references = read_json(args.fixed_references)
     if args.stage == "relocate":
         if not args.generation_run:
             parser.error("relocate requires --generation-run.")
@@ -137,8 +148,11 @@ def run_generated_test_mode(argv, cfg):
             reference_policy = args.reference_policy or cfg.GENERATED_TEST_REFERENCE_POLICY
             plan = load_source_plan(args.source_run, args.classes,
                                     "frozen_manifest" if reference_policy == "first_valid_test" else reference_policy,
-                                    fixed_references=cfg.GENERATED_TEST_FIXED_REFERENCES if reference_policy == "fixed_test" else None)
-            root = Path(cfg.GENERATED_TEST_OUTPUT_DIR).resolve() / f"{timestamp(cfg.RUN_TIMEZONE)}_{settings['steps']}steps"
+                                    fixed_references=fixed_references if reference_policy == "fixed_test" else None)
+            if args.new_run_dir:
+                root = args.new_run_dir.expanduser().resolve()
+            else:
+                root = Path(cfg.GENERATED_TEST_OUTPUT_DIR).resolve() / f"{timestamp(cfg.RUN_TIMEZONE)}_{settings['steps']}steps"
             root.mkdir(parents=True, exist_ok=False)
         with generation_lock(root):
             print(f"Generated-test run: {root}", flush=True)

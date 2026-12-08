@@ -37,7 +37,24 @@ scripts.main.main --task generated-test
      -> scripts.generated_test.report: comparison PNG pages and generation_summary.json
 ```
 
+`--fixed-references <json>` replaces `GENERATED_TEST_FIXED_REFERENCES` for a new `fixed_test` run, and `--new-run-dir <dir>` creates that run at an exact path. A resumed run (`--generation-run`) always keeps its saved references.
+
 The classifier uses 2,000 source photos per letter and a 70/15/15 train/validation/test split. Validation selects the checkpoint; test does not. The completed generated-test run uses one saved, brighter reference from each letter's test identities. It attempts the other 7,774 target identities without substituting a different image after failure. The original and generated evaluations are paired by `sample_id`, not by filename order.
+
+## Reference-robustness sweep
+
+```text
+scripts.main.main --task reference-sweep
+  -> scripts.reference_sweep.pipeline.run_reference_sweep_mode
+     --stage select    -> scripts.reference_sweep.selection: seeded random test references, screened with
+                          generated_test.generation.prepare_one + hand_utils.reference_segmentation
+     --stage run       -> per set: generated_test.pipeline.run_generated_test_mode (--fixed-references, --new-run-dir)
+                          -> classifier.evaluation.run_generated_evaluation (frozen ResNet18)
+     --stage summarize -> scripts.reference_sweep.analysis: paired accuracy, Cochran's Q, McNemar, bootstrap
+                          -> scripts.reference_sweep.report: PNG figures and report.pdf
+```
+
+`set_0` is the completed run and its saved evaluation; it is read, never regenerated. See the [reference sweep guide](../evaluation/REFERENCE_SWEEP.md).
 
 ## Error investigations
 

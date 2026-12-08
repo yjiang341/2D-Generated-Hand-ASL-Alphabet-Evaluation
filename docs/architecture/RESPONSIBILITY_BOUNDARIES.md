@@ -13,6 +13,7 @@
 | `scripts/pipeline` and `scripts/generated_test` | Orchestrate current image tasks and persistent run states | Duplicate detector, heatmap, or model implementations |
 | `scripts/classifier` | Fixed split, ResNet18 training, frozen evaluation, paired metrics | Select a checkpoint using test or retrain during frozen evaluation |
 | `scripts/pose_audit`, `scripts/keypoint_rerun` | Read saved cases or run explicitly named error experiments | Rewrite the original split or silently change FoundHand controls |
+| `scripts/reference_sweep` | Choose extra reference sets by a fixed seeded rule, sequence their generation/evaluation runs, compare sets on shared targets | Pick references from classifier results, change seed/steps/CFG between sets, or reimplement generation and evaluation |
 | `scripts/report` | Human-readable results (JSON, PDF, PNG) from saved data | Change raw generated pixels or sample identities |
 
 ## Data ownership

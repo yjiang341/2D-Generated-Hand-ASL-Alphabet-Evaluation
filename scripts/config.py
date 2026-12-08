@@ -170,6 +170,17 @@ KEYPOINT_RERUN_OUTPUT_DIR = PROJECT_DIR / "output" / "keypoint_investigations"
 KEYPOINT_RERUN_EXPECTED_ERRORS = 402
 KEYPOINT_RERUN_CLASSIFIER_DEVICE = "cpu"
 
+# Reference-robustness sweep: regenerate the same frozen test targets with other fixed
+# references per letter. set_0 is the completed run above (hand-picked brighter references);
+# new sets draw random test identities that pass MediaPipe + MobileSAM. Seed, steps, CFG,
+# checkpoints and the frozen classifier stay identical, so only the reference changes.
+REFERENCE_SWEEP_OUTPUT_DIR = PROJECT_DIR / "output" / "reference_sweeps"
+REFERENCE_SWEEP_NEW_SETS = 4
+REFERENCE_SWEEP_SEED = 9060
+REFERENCE_SWEEP_BASELINE_RUN = GENERATED_TEST_EVALUATION_RUN_DIR
+REFERENCE_SWEEP_BASELINE_EVALUATION = PAIRED_EVALUATION_GENERATED_DIR
+REFERENCE_SWEEP_BOOTSTRAP = 2000
+
 # Fixed MediaPipe alternatives on the same 402 original test photos. FoundHand
 # and the frozen classifier always use the completed run's saved settings.
 KEYPOINT_VARIANTS_OUTPUT_DIR = KEYPOINT_RERUN_OUTPUT_DIR

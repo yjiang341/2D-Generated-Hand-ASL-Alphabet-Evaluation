@@ -84,6 +84,17 @@ The classifier is an ImageNet-initialized ResNet18 with a 26-class final layer. 
 
 Further classifier stages investigate the generated-image errors: `report-summary`, `analyze-keypoints`, `review-pairs`, `rerun-errors`, and `rerun-variants`. Run `.\.venv\Scripts\python.exe -m scripts.main --task classifier --help` for their options, and see the [evaluation guide](docs/evaluation/TEST_EVALUATION_PIPELINE.md) for the order and meaning of each stage.
 
+### Reference-robustness sweep
+
+To test whether generated-image accuracy depends on the chosen reference image, the same frozen test targets are regenerated with several other fixed references per letter while every other setting stays identical:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.main --task reference-sweep --stage select
+.\.venv\Scripts\python.exe -m scripts.main --task reference-sweep --stage run --sweep-dir output\reference_sweeps\<sweep>
+```
+
+`select` screens seeded random test references with MediaPipe and MobileSAM. `run` generates and evaluates each set (about two hours per set), is resumable, and writes a paired summary PDF when all sets finish. See the [reference sweep guide](docs/evaluation/REFERENCE_SWEEP.md).
+
 ### Saved results
 
 The completed local run selected one brighter, fixed test reference per letter and attempted 7,774 targets. It generated 5,711 images; 2,063 targets failed detection. The frozen classifier scored 100% on the paired original test images and 92.96% on successful generated images: 5,309 correct and 402 wrong, a 7.04 percentage-point drop on the paired set. This test uses images from the same source dataset and does not establish performance on new people. Generated labels were inherited from the original test photos and were not independently checked by a human.

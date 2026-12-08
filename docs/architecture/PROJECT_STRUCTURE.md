@@ -33,12 +33,16 @@ hand_test/
 |   |   `-- reports.py               evaluation/paired PDFs and summary slides
 |   |-- pose_audit/                  pipeline.py, analysis.py (poses + KNN), report.py (PDF + pair gallery)
 |   |-- keypoint_rerun/              detection.py (402 cases, redetect/variants, regenerate), pipeline.py
+|   |-- reference_sweep/             selection.py (screened reference sets), pipeline.py (select/run/summarize),
+|   |                                analysis.py (paired statistics), report.py (PNG figures + PDF)
 |   `-- report/                      image_report.py (run JSON + comparison grid), pdf_utils.py (shared PDF helpers)
 |-- models/, diffusion/              FoundHand model and diffusion code (unchanged upstream)
 |-- docs/                            English workflow and result explanations
 |-- output/pdf/                      compact English presentation PDFs (only these are in GitHub)
 `-- dataset/, weights/, third_party/, backups/, output/<runs>/   local assets; ignored by Git
 ```
+
+`scripts/main.py --task reference-sweep` runs the reference-robustness experiment described in the [reference sweep guide](../evaluation/REFERENCE_SWEEP.md).
 
 The current `dataset/` has nested `asl_alphabet_train/asl_alphabet_train/` folders; `DATASET_DIR` points to the inner directory that directly contains A through Z. The separate `asl_alphabet_test` images are not mixed into the classifier's saved random split. The generated raw PNGs are local under `dataset/asl_generated_alphabets_hand_image/{letter}/generated_{letter}/`.
 
